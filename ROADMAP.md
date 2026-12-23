@@ -76,6 +76,7 @@ Kokino version and what the file system or artifact is.
 - [x] Carving: PDFs with cross-reference streams and linearized PDFs in two pieces (1.6.2)
 - [x] Hash sets: HashKeeper and hashdeep (1.6.2)
 - [x] NTFS $LogFile in full: files created, deleted and renamed, timestamps before and after, sizes, streams, small files' content before and after (1.7.0)
+- [x] TRIM check: whether free space and deleted files were cleared by an SSD or by wiping (1.8.3)
 - [x] XFS deleted files through the log: content with its real size, deleted folders and names from older copies (1.8.1)
 - [x] LZFSE compression on APFS and HFS+, checked against Apple's reference encoder (1.8.1)
 - [x] XFS: live and deleted files, every folder form, extent lists and B+trees, checked against images made by the Linux 6.19 kernel (1.8.0)

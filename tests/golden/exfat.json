@@ -37,7 +37,8 @@
           "3 deleted files (866 B) and 1 deleted directories still have file system entries; content may be recoverable unless clusters were reused.",
           "File timestamps span 20-10-2026 to 20-10-2026.",
           "No anti-forensics indicators were triggered.",
-          "Deleted FAT files are recovered assuming their clusters were contiguous (the chain is cleared on delete); content of fragmented deleted files can be partly wrong."
+          "Deleted FAT files are recovered assuming their clusters were contiguous (the chain is cleared on delete); content of fragmented deleted files can be partly wrong.",
+          "TRIM check: about 99% of 247 places sampled in the free space (988 KB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 0,
         "os": null,

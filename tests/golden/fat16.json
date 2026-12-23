@@ -38,7 +38,8 @@
           "File timestamps span 20-10-2026 to 20-10-2026.",
           "No anti-forensics indicators were triggered.",
           "FAT stores times in the local time of the device that wrote them, with no time zone; they are shown as stored.",
-          "Deleted FAT files are recovered assuming their clusters were contiguous (the chain is cleared on delete); content of fragmented deleted files can be partly wrong."
+          "Deleted FAT files are recovered assuming their clusters were contiguous (the chain is cleared on delete); content of fragmented deleted files can be partly wrong.",
+          "TRIM check: about 99% of 627 places sampled in the free space (2.5 MB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 0,
         "os": null,

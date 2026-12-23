@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.8.3] - 23-12-2026
+
+A TRIM check: how much of a disk's free space still holds data, before time is spent on carving it.
+
+### Added
+- TRIM check, on every volume with free space (NTFS, FAT, exFAT, ext, XFS, HFS+): when a file is deleted on an SSD, the drive usually returns zeros for its blocks from then on. Kokino samples up to 1,024 places spread evenly over the free space and the first block of up to 512 deleted files whose space is still free, and says whether deleted content was cleared (TRIM, or wiping with zeros), the free space was never used, part of it was cleared, or it still holds data. Shown on the Summary, the Carved files page, in reports and by `kokino analyze`. On an unlocked BitLocker volume the encrypted bytes are looked at too, because a trimmed block turns into noise when decrypted.
+- Whether Windows had TRIM on (DisableDeleteNotification in the SYSTEM hive), on the System page and in the TRIM check.
+- The "Deleted file content is uniformly overwritten" indicator quotes the TRIM check in its caveat, so what an SSD did by itself is not mistaken for wiping. The score is unchanged.
+
+### Changed
+- Analysis schema 13. Evidence analyzed by an earlier version shows the TRIM check after it is analyzed again.
+
 ## [1.8.2] - 23-11-2026
 
 A start-up banner in the colours of the Kokino painting.

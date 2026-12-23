@@ -74,6 +74,8 @@ task and registry rules are also tested on built-up data (`journal_rules`,
 - The change journal is checked for SDelete-style renames and for being
   recreated; gaps inside the journal and its oldest record being much newer
   than expected are not scored yet.
-- `wiped_content` cannot tell deliberate wiping from SSD TRIM.
+- `wiped_content` cannot tell deliberate wiping from SSD TRIM. The TRIM
+  check samples the volume's free space and deleted files, and its result is
+  added to the indicator's caveat; it does not change the score.
 - Weights are expert-set. Milestone 1 calibrates them against labelled
   datasets and publishes the calibration with each release.

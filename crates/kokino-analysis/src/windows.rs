@@ -359,6 +359,10 @@ pub struct Computer {
     /// Minutes to add to local time to get UTC (Windows' ActiveTimeBias).
     pub active_bias_minutes: Option<i32>,
     pub last_shutdown: u64,
+    /// TRIM turned off (DisableDeleteNotification); `None` when the value
+    /// is not set, which Windows 7 and later treat as on.
+    #[serde(default)]
+    pub trim_off: Option<bool>,
     pub control_set: String,
 }
 
@@ -1397,6 +1401,7 @@ fn system_hive(w: &mut WindowsArtifacts, h: &Hive) {
     if let Some(t) = cs.open("Control\\Windows").and_then(|k| k.u64("ShutdownTime")) {
         w.computer.last_shutdown = kokino_artifacts::bin::plausible(t);
     }
+    w.computer.trim_off = cs.open("Control\\FileSystem").and_then(|k| k.u32("DisableDeleteNotification")).map(|v| v != 0);
     // Drive letters from MountedDevices: "\DosDevices\E:" -> device path with the serial.
     let mut letters: Vec<(String, String)> = vec![];
     if let Some(md) = h.open("MountedDevices") {

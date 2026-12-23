@@ -37,7 +37,8 @@
           "1 deleted files (55 B) and 0 deleted directories still have file system entries; content may be recoverable unless clusters were reused.",
           "File timestamps span 20-10-2026 to 04-11-2026.",
           "No anti-forensics indicators were triggered.",
-          "1 deleted file(s) found in old copies of catalog nodes (the journal and unused nodes)."
+          "1 deleted file(s) found in old copies of catalog nodes (the journal and unused nodes).",
+          "TRIM check: about 99% of 1024 places sampled in the free space (7.3 MB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 0,
         "os": null,

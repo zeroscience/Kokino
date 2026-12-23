@@ -66,7 +66,8 @@
           "1 MFT record(s) could not be parsed (corrupt, partially wiped or split across clusters) and are listed separately.",
           "Chrome history of user alice (Default): 4 visits, 1 download, 2 searches, from 2026-10-20 to 2026-10-20.",
           "Edge history of user alice (Default) is empty: cleared, or the profile was never used.",
-          "Firefox history of user alice (k3x9w2qe.default-release): 4 visits, 1 download, 1 search, from 2026-10-20 to 2026-10-20; includes changes still in the -wal file."
+          "Firefox history of user alice (k3x9w2qe.default-release): 4 visits, 1 download, 1 search, from 2026-10-20 to 2026-10-20; includes changes still in the -wal file.",
+          "TRIM check: all of 169 places sampled in the free space (672 KB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 0,
         "os": "Windows (system volume)",

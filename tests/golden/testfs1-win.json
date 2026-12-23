@@ -122,7 +122,8 @@
           "The change journal covers 20-10-2026 09:30:00 UTC to 20-10-2026 09:33:20 UTC: 87 records, 33 file changes (4 deletions).",
           "SRUM covers 07-10-2026 22:00:00 UTC to 20-10-2026 12:00:00 UTC: 3 program(s); most data sent by rclone.exe (2048 MiB).",
           "ShellBags record 10 folder(s) users opened in Explorer, including 4 drive or network location(s).",
-          "4 deleted registry key(s) and 2 deleted value(s) recovered from free space in the hives; 1 of the keys recorded user activity: Software\\Microsoft\\Internet Explorer\\TypedURLs (addresses typed in Internet Explorer)."
+          "4 deleted registry key(s) and 2 deleted value(s) recovered from free space in the hives; 1 of the keys recorded user activity: Software\\Microsoft\\Internet Explorer\\TypedURLs (addresses typed in Internet Explorer).",
+          "TRIM check: none of 2 places sampled in the free space (5 KB) read as empty. Of 1 deleted file(s) whose space is still free, 0 start with empty blocks. Most of the free space still holds data: carving is worthwhile."
         ],
         "orphans": 0,
         "os": "Windows (system volume)",

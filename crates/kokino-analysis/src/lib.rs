@@ -30,6 +30,7 @@ pub mod photo;
 pub mod stats;
 pub mod textindex;
 pub mod timeline;
+pub mod trim;
 pub mod web;
 pub mod windows;
 
@@ -54,7 +55,8 @@ use stats::Stats;
 ///     registry transaction logs applied.
 /// 11: the NTFS transaction log (`WindowsArtifacts::logfile`).
 /// 12: XFS volumes.
-pub const SCHEMA_VERSION: u32 = 12;
+/// 13: the TRIM check (`FsAnalysis::trim`) and Windows' TRIM setting.
+pub const SCHEMA_VERSION: u32 = 13;
 
 /// Bytes read from the start of every file for signature and entropy.
 const HEAD: usize = 8 * 1024;
@@ -100,6 +102,9 @@ pub struct FsAnalysis {
     /// Email in mbox mailboxes and .eml files (schema 10+).
     #[serde(default)]
     pub mail: mail::Mail,
+    /// How much of the free space still holds data (schema 13+).
+    #[serde(default)]
+    pub trim: Option<trim::TrimCheck>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -221,7 +226,12 @@ fn analyze_fs(ev: &Evidence, v: &Volume, progress: Progress) -> anyhow::Result<F
 
     progress(&format!("Volume {}: anti-forensics indicators", v.index), 0, 1);
     let now = kokino_core::time::datetime_to_filetime(chrono::Utc::now());
-    let indicators = antiforensics::evaluate(&mut files, now, &web, &windows, &linux, !fs.is_ntfs());
+    let mut indicators = antiforensics::evaluate(&mut files, now, &web, &windows, &linux, !fs.is_ntfs());
+    progress(&format!("Volume {}: TRIM check", v.index), 0, 1);
+    let trim = trim::check(ev, v, &fs, &mut r, &files, windows.computer.trim_off);
+    if let (Some(t), Some(i)) = (&trim, indicators.iter_mut().find(|i| i.id == "wiped_content")) {
+        i.caveat = format!("{} {}", i.caveat, t.summary);
+    }
     let score = antiforensics::score(&indicators);
     let mut stats = match &root {
         // A collection: user profiles and the system are found at the
@@ -265,8 +275,9 @@ fn analyze_fs(ev: &Evidence, v: &Volume, progress: Progress) -> anyhow::Result<F
     stats.impact.extend(windows::impact(&windows));
     stats.impact.extend(linux::impact(&linux));
     stats.impact.extend(mail::impact(&mail));
+    stats.impact.extend(trim.iter().map(|t| t.summary.clone()));
 
-    Ok(FsAnalysis { volume: v.clone(), info: scan.info, files, unreadable: scan.unreadable, indicators, score, stats, web, windows, linux, mail })
+    Ok(FsAnalysis { volume: v.clone(), info: scan.info, files, unreadable: scan.unreadable, indicators, score, stats, web, windows, linux, mail, trim })
 }
 
 /// The folder a collected drive sits in, when the volume is a triage

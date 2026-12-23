@@ -67,7 +67,8 @@
           "5 persistence entries stand out (SSH key, cron, history disabled, ld.so.preload, systemd).",
           "1 USB device(s) seen by the kernel: SanDisk Ultra.",
           "Classic syslog lines carry no year or time zone: years were inferred from each file's modification time and times converted from Europe/Skopje.",
-          "3 email message(s) in 2 mailbox(es), from 2026-10-20 to 2026-10-22, with 1 attachment(s)."
+          "3 email message(s) in 2 mailbox(es), from 2026-10-20 to 2026-10-22, with 1 attachment(s).",
+          "TRIM check: all of 888 places sampled in the free space (3.5 MB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 0,
         "os": null,

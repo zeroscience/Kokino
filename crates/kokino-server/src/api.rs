@@ -704,7 +704,7 @@ async fn summary(State(st): St, Path((cid, eid)): Path<(String, String)>) -> R {
         .iter()
         .map(|f| {
             json!({
-                "volume": f.volume, "info": f.info, "indicators": f.indicators, "score": f.score,
+                "volume": f.volume, "info": f.info, "indicators": f.indicators, "score": f.score, "trim": f.trim,
                 "stats": f.stats, "unreadable": f.unreadable, "entries": f.files.len(), "web_sources": f.web.sources,
                 "time_min_iso": filetime_to_iso(f.stats.time_min), "time_max_iso": filetime_to_iso(f.stats.time_max),
             })

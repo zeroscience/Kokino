@@ -1775,7 +1775,7 @@ async function systemTab(ctx) {
           tile("Notable events", w.events.length, cleared.length ? `${cleared.length} log clearing(s)` : `${num(failed)} failed logon(s)`, cleared.length ? ".bad" : "")),
         h("div.grid.g2",
           card("Computer", kv([["Name", c.name], ["Windows", [c.os, c.version].filter(Boolean).join(" ")], ["Edition", c.edition], ["Build", c.build], ["Installed", t16(c.install_time)],
-            ["Registered owner", [c.owner, c.organization].filter(Boolean).join(", ")], ["Time zone", c.time_zone + bias], ["Last shutdown", t16(c.last_shutdown)], ["Control set", c.control_set]])),
+            ["Registered owner", [c.owner, c.organization].filter(Boolean).join(", ")], ["Time zone", c.time_zone + bias], ["Last shutdown", t16(c.last_shutdown)], ["SSD TRIM", c.trim_off == null ? "" : c.trim_off ? "off (deleted content stays on the drive)" : "on (an SSD clears deleted content)"], ["Control set", c.control_set]])),
           card("Highlights", cleared.length || w.execution.some((x) => x.tool) || w.autoruns.some((a) => a.unusual)
             ? h("ul.impact", [
               ...cleared.map((e) => h("li", h("b.bad-text", e.summary), ` at ${t16(e.time)}`)),
@@ -2150,6 +2150,13 @@ async function pluginsTab(ctx) {
 
 // ---------------------------------------------------------------- carved files
 const PICTURES = ["jpeg", "png", "gif", "bmp", "webp"];
+const TRIM_TITLES = {
+  cleared: "Deleted content was cleared (SSD TRIM or wiping)",
+  empty: "The free space is empty",
+  unused: "The free space was never used",
+  partly: "Part of the free space was cleared",
+  data: "The free space still holds data",
+};
 
 async function carvedTab(ctx) {
   const { cid, eid } = ctx;
@@ -2163,8 +2170,13 @@ async function carvedTab(ctx) {
       : "Files recovered from unallocated space by their content.")),
     h("span.sp"),
     r && canWrite() && !job ? h("button.sm", { onclick: start, title: "Carve again and update the text index" }, "Carve again") : null);
+  // What to expect: how much of the free space still holds data.
+  const checks = ctx.s.filesystems.filter((f) => f.trim);
+  const trim = checks.length ? h("div.stack", checks.map((f) => h("div.card.flat.ind" + (["cleared", "empty"].includes(f.trim.verdict) ? ".hot" : ""),
+    h("b", `${checks.length > 1 ? `Volume ${f.volume.index}: ` : ""}${TRIM_TITLES[f.trim.verdict] || "TRIM check"}`),
+    h("p", { style: { margin: "6px 0 0" } }, f.trim.summary)))) : null;
   if (!r) {
-    return render(h("div.stack", intro, h("div.card.empty.stack",
+    return render(h("div.stack", intro, trim, h("div.card.empty.stack",
       job ? [h("div.spin"), h("p", "Carving..."), h("span", { "data-job-ev": eid }, jobPill(job))]
         : [h("p", "Carving looks at every free cluster, the space outside partitions and unparsed volumes for files by their content: JPEG, PNG, GIF, BMP, PDF, Word/Excel/PowerPoint (both formats), ZIP, SQLite, executables, GZIP, 7-Zip, WAV, AVI, WebP, MP4, event log chunks and Internet Explorer index.dat files. Internet Explorer history, cache and download records are also recovered one by one."),
           canWrite() ? h("button.primary", { onclick: start }, "Carve unallocated space") : h("p.muted", "Ask an examiner on this case to run it.")])));
@@ -2234,7 +2246,7 @@ async function carvedTab(ctx) {
     }
   };
   draw();
-  render(h("div.stack", intro,
+  render(h("div.stack", intro, trim,
     r.schema < 2 ? h("p", { style: { margin: 0, color: "var(--warn)" } }, "Carved by an earlier Kokino version, before Internet Explorer history records were recovered from free space. Carve again to look for them.") : null,
     h("div.row.wrap", seg, h("span.sp"), expC, viewSeg),
     h("p.muted", { style: { fontSize: "12.5px" } }, "Each file is found by its header and ends where its own structure says, so only whole files are listed; broken or cut-off ones are marked incomplete. Nothing is copied until you export, and every export is hashed and written to the audit log."),

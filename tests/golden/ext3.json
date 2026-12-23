@@ -35,7 +35,8 @@
           "No anti-forensics indicators were triggered.",
           "2 deleted file(s) were recovered through older copies of their inodes kept in the ext journal.",
           "1 name(s) of deleted files and folders were found only in older copies of their folders kept in the ext journal.",
-          "1 deleted file(s) have no recoverable content: ext3 and ext4 clear the block map when a file is deleted, and the journal held no older copy. File carving over unallocated space may still find them."
+          "1 deleted file(s) have no recoverable content: ext3 and ext4 clear the block map when a file is deleted, and the journal held no older copy. File carving over unallocated space may still find them.",
+          "TRIM check: all of 978 places sampled in the free space (3.8 MB) read as empty. The free space was never written to, cleared by an SSD (TRIM) or wiped; too few deleted files are left to tell which. Carving will find little here."
         ],
         "orphans": 1,
         "os": null,
