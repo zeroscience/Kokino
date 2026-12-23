@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Website: the Analysis section mentions the TRIM check.
+
 ## [1.8.3] - 23-12-2026
 
 A TRIM check: how much of a disk's free space still holds data, before time is spent on carving it.
